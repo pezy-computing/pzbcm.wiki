@@ -14,8 +14,6 @@ This module implements a basic counter.
 | INITIAL_COUNT | WIDTH      | MIN_COUNT     |
 | WRAP_AROUND   | 1          | 1             |
 
-### Detals
-
 * WIDTH
     * Width of the count value.
 * MAX_COUNT
