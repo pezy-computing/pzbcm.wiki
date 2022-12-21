@@ -48,5 +48,5 @@ This module implements a configurable FIFO.
 | i_pop         | input     | 1                 | `o_data` is popped from the FIFO when this port is asserted |
 | o_data        | output    | TYPE              | output data                                                 |
 
-* Assertion of `i_push` is ignored when the FIFO is full.
-* Assertion of `i_pop` is ignored when the FIFO is empty.
+* `i_push` is valid only when the FIFO is not full.
+* `i_pop` is valid only when the FIFO is not empty.
