@@ -32,8 +32,6 @@ On the other hand, the matrix arbiter implements other arbitraton methods. See [
 | PRIORITY_MATRIX | pzbcm_arbiter_priority_matrix | all bits 1    |
 | KEEP_RESULT     | 1                             | 1             |
 
-### Details
-
 * REQUESTS
     * Number of input requests.
 * ONEHOT_GRANT
@@ -67,8 +65,6 @@ On the other hand, the matrix arbiter implements other arbitraton methods. See [
 | i_request | input     | REQUESTS             | request                |
 | o_grant   | output    | GRANT_WIDTH          | grant                  |
 | i_free    | input     | REQUESTS             |                        |
-
-### Details
 
 * i_config
     * The `i_config` input has following fields:
