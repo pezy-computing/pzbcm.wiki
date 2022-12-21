@@ -16,8 +16,6 @@ This implements a dual clock asynchronous FIFO.
 | USE_OUT_DATA_RESET | bit        | 0                                  |
 | INITIAL_OUT_DATA   | TYPE       | TYPE'(0)                           |
 
-### Details
-
 * WIDTH
     * Width of input/output data.
 * TYPE
