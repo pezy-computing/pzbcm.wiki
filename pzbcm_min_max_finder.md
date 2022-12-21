@@ -51,21 +51,22 @@ typedef struct packed {
 } result_t;
 
 pzbcm_min_max_finder #(
-  .ENTRIES  (4        ),
-  .WIDTH    (2        )
-  .RESULT   (result_t )
+  .ENTRIES        (4        ),
+  .WIDTH          (2        ),
+  .COMPARE_WIDTH  (1        ),
+  .RESULT         (result_t )
 ) u_min_max_finder();
 
 logic [3:0][1:0]  input_data;
 result_t          result;
 
 initial begin
-  input_data[0] = 0;
-  input_data[0] = 0;
   input_data[0] = 2;
-  input_data[0] = 2;
+  input_data[1] = 0;
+  input_data[2] = 1;
+  input_data[3] = 3;
 
-  result  = u_min_max_finder.find_min(input_data);  //  data: 0 location: 4'b0001
-  result  = u_min_max_finder.find_max(input_data);  //  data: 2 location: 4'b0100
+  result  = u_min_max_finder.find_min(input_data);  //  data: 2 location: 4'b0001
+  result  = u_min_max_finder.find_max(input_data);  //  data: 1 location: 4'b0100
 end
 ```
