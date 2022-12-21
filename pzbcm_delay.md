@@ -13,8 +13,6 @@ This module delays the input data.
 | TYPE          | type       | logic[WIDTH-1:0] |
 | INITIAL_VALUE | TYPE       | TYPE'(0)         |
 
-### Details
-
 * DELAY
     * Specify how many clock cycles the input data is delayed.
 * WIDTH/TYPE
