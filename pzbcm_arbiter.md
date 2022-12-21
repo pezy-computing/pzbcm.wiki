@@ -21,45 +21,41 @@ On the other hand, the matrix arbiter implements other arbitraton methods. See [
 
 ## Parameters
 
-### REQUESTS
+| name            | type/width                    | default value |
+|:----------------|:------------------------------|:--------------|
+| REQUESTS        | int                           | 2             |
+| ONEHOT_GRANT    | 1                             | 1             |
+| ENABLE_ARBITER  | 2                             | all bits 1    |
+| PRIORITY_WIDTH  | int                           | 0             |
+| WEIGHT_WIDTH    | int                           | 0             |
+| WEIGHT          | pzbcm_arbiter_weight_list     | all bits 1    |
+| PRIORITY_MATRIX | pzbcm_arbiter_priority_matrix | all bits 1    |
+| KEEP_RESULT     | 1                             | 1             |
 
-Number of input requests.
+### Details
 
-### ONEHOT_GRANT
-
-This is to specify format of the output grant port.
-
-* 1: one-hot
-* 0: binary
-
-### ENABLE_ARBITER
-
-This is to specify sub arbiter blocks which are instantiated.
-
-* If `ENABLE_ARBITER[0]` is set to 1 the round robin arbiter is instantiated.
-* If `ENABLE_ARBITER[1]` is set to 1 the matrix arbiter is instantiated.
-
-### PRIORITY_WIDTH
-
-This is specify width of the priority value used for the prioritized round robin arbitration.
-If set to 0 the prioritized round robin method is disabled.
-
-### WEIGHT_WIDTH
-
-This is specify width of the weight value used for the weighted round robin arbitration.
-If set to 0 the weighted round robin arbitration is disabled.
-
-### WEIGHT
-
-This is to specify the reset value of each weight values.
-
-### PRIORITY_MATRIX
-
-This is to specify the reset value of the priority matrix used for the matrix arbiter.
-
-### KEEP_GRANT
-
-If this value is set to 1 the output grant signal is kept until the input `i_free` signal is asserted.
+* REQUESTS
+    * Number of input requests.
+* ONEHOT_GRANT
+    * is to specify format of the output grant port.
+        * 1: one-hot
+        * 0: binary
+* ENABLE_ARBITER
+    * This is to specify sub arbiter blocks which are instantiated.
+        * If `ENABLE_ARBITER[0]` is set to 1 the round robin arbiter is instantiated.
+        * If `ENABLE_ARBITER[1]` is set to 1 the matrix arbiter is instantiated.
+* PRIORITY_WIDTH
+    * This is specify width of the priority value used for the prioritized round robin arbitration.
+      If set to 0 the prioritized round robin method is disabled.
+* WEIGHT_WIDTH
+    * This is specify width of the weight value used for the weighted round robin arbitration.
+      If set to 0 the weighted round robin arbitration is disabled.
+* WEIGHT
+    * This is to specify the reset value of each weight values.
+* PRIORITY_MATRIX
+    * This is to specify the reset value of the priority matrix used for the matrix arbiter.
+* KEEP_GRANT
+    * If this value is set to 1 the output grant signal is kept until the input `i_free` signal is asserted.
 
 ## IO Ports
 
@@ -72,17 +68,17 @@ If this value is set to 1 the output grant signal is kept until the input `i_fre
 | o_grant   | output    | GRANT_WIDTH          | grant                  |
 | i_free    | input     | REQUESTS             |                        |
 
-### Details of `i_config` input
+### Details
 
-The `i_config` input has following fields:
-
-* arbiter_type
-    * Specify which arbiter method is used.
-* reset
-    * Internal state is reset when it's asserted.
-* request_priority
-    * Priority values used for the prioritized round robin method.
-* weight_valid/weight
-    * Weight values used for the weighted round robin method.
-* priority_matrix
-    * This value will be set to the priority matrix of the matrix arbiter when `reset` is asserted.
+* i_config
+    * The `i_config` input has following fields:
+        * arbiter_type
+            * Specify which arbiter method is used.
+        * reset
+            * Internal state is reset when it's asserted.
+        * request_priority
+            * Priority values used for the prioritized round robin method.
+        * weight_valid/weight
+            * Weight values used for the weighted round robin method.
+        * priority_matrix
+            * This value will be set to the priority matrix of the matrix arbiter when `reset` is asserted.
