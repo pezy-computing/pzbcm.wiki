@@ -1,5 +1,7 @@
 # pzbcm_slicer
 
+https://github.com/pezy-computing/pzbcm/tree/master/pzbcm_slicer
+
 ## Overview
 
 This module is a slicer module to insert series of slicer units for ease of timing closure.
