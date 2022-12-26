@@ -1,5 +1,7 @@
 # pzbcm_arbiter
 
+https://github.com/pezy-computing/pzbcm/tree/master/pzbcm_arbiter
+
 ## Overview
 
 This module implements arbitration methods listed below.
