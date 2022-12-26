@@ -1,5 +1,7 @@
 # pzbcm_counter
 
+https://github.com/pezy-computing/pzbcm/tree/master/pzbcm_counter
+
 ## Overview
 
 This module implements a basic counter.
