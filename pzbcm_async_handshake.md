@@ -1,5 +1,7 @@
 # pzbcm_async_handshake
 
+https://github.com/pezy-computing/pzbcm/tree/master/pzbcm_async_handshake
+
 ## Overview
 
 This module implements CDC synchonizer using the handshake scheme.
