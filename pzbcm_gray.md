@@ -1,5 +1,7 @@
 # pzbcm_gray
 
+https://github.com/pezy-computing/pzbcm/tree/master/pzbcm_min_max_finder
+
 ## Overview
 
 This interface implements encoder/decoder functions for Gray code.
