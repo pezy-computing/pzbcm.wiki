@@ -1,5 +1,7 @@
 # pzbcm_synchronizer
 
+https://github.com/pezy-computing/pzbcm/tree/master/pzbcm_synchronizer
+
 ## Overview
 
 This module implements CDC synchronizer module using multiple FF scheme.
