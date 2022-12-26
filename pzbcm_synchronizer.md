@@ -27,7 +27,7 @@ This module implements CDC synchronizer module using multiple FF scheme.
 
 ASIC vendor may request you to use a special implementation for your CDC logic, for example using a multi-bit FF cell. This module supports such request. This section dsecribes how to do that.
 
-First you need to create a include file named `pzbcm_synchronizer_custom_implementation.svh`.
+You need to create a include file named `pzbcm_synchronizer_custom_implementation.svh`.
 This file contatins your CDC logic. An exmaple is like below.
 
 ```systemverilog
@@ -43,9 +43,10 @@ if (WIDTH == 2) : g_sync_2
 end
 ```
 
-Second, you need to set an environment variable named `PZBCM_SYNCHRONIZER_CUSTOM_IMPLEMENTATION` and tell an EDA tool the location of the include file.
+Location of this include file should be where can be tranced from the location of PZBCM.
+For exmaple, you put PZBCM to /path/to/pzbcm/pzbcm then allowed locations are:
 
-```
-$ export PZBCM_SYNCHRONIZER_CUSTOM_IMPLEMENTATION
-$ vcs +incdir+/path/to/custom_implementation ...
-```
+* `/`
+* `/path`
+* `/path/to`
+* `/path/to/pzbcm`
