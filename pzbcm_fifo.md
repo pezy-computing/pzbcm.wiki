@@ -1,5 +1,7 @@
 # pzbcm_fifo
 
+https://github.com/pezy-computing/pzbcm/tree/master/pzbcm_fifo
+
 ## Overview
 
 This module implements a configurable FIFO.
