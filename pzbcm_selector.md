@@ -1,5 +1,7 @@
 # pzbcm_selector
 
+https://github.com/pezy-computing/pzbcm/tree/master/pzbcm_selector
+
 ## Overview
 
 This interface implements MUX/DEMUX functions.
