@@ -1,0 +1,64 @@
+# PZCOREBUS Protocol Specification
+
+## Overview
+
+PZOREBUS is a bus protocol designed for use in a SoC design to connect master and slave components. PZCOREBUS has following features:
+
+* supports both of high-performance memory access and registrer access
+* uses burst based transactions
+* supports issuing multiple outstanding accesses
+* supports out-of-order transaction completion
+* supports read data interleaving
+
+## Architecture
+
+### Channels
+
+PZCOREBUS is burst-based and defines three independent channels.
+
+* `mcmd` channel
+    * transmits a set of request information such as command type, address, length, etc
+* `mdata` channel
+    * transmits write data
+* `sresp` channel
+    * transmits read data response and acknowledgement response
+
+### Profile
+
+PZCOREBUS defines three profiles according to usage. 
+
+* PZCOREBUS_MEMORY_H
+* PZCOREBUS_MEMORY_C
+* PZCOREBUS_CSR
+
+#### PZCOREBUS_MEMORY_H
+
+This profile is for high-performance memory access and has following features.
+
+* supprots multi-burst access
+* supports narrow access
+* supports read data interleaving
+* supports data bus width conversion
+
+#### PZCOREBUS_MEMORY_L
+
+This profile is limitaed version of `PZCOREBUS_MEMORY_H` profile. For simplification, Following limitations are introduced.
+
+* not supports narrow access
+* not supports read data interleaving
+* not supports data bus width conversion
+
+#### PZCOREBUS_CSR
+
+This profile is for register access. Following limitations are introduced for simplification.
+
+* supports single burst access only
+* transmits write data via `mcmd` channel
+    * not uses `mdata` channel
+* not supports byte eanble
+* supports following commands only
+    * PZCOREBUS_READ
+    * PZCOREBUS_WRITE
+    * PZCOREBUS_WRITE_NON_POSTED
+    * PZCOREBUS_BROADCAST
+
