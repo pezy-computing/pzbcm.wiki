@@ -107,6 +107,8 @@ Some interface singals are parameterized by parameters described below.
 
 #### `mcmd` channel
 
+The table below shows `mcmd` channel signals.
+
 | name        | width              | driver |
 |:------------|:-------------------|:-------|
 | scmd_accept | 1                  | slave  |
@@ -117,6 +119,64 @@ Some interface singals are parameterized by parameters described below.
 | mlength     | clog2(max_length)  | master |
 | mdata       | data_width         | master |
 | minfo       | request_info_width | master |
+
+##### **scmd_accept**
+
+Indicates that the slave component can accept the given request information
+
+##### **mcmd_valid**
+
+Indicates that the master component is offering a valid request information
+
+##### **mcmd**
+
+Indicate the command of the request which the mater component is offering. Commands are enconded as follows.
+
+| command                      | mcmd    | with payload (mcmd[3]) | non-posted (mcmd[2]) | type (mcmd[1:0]) |
+|:-----------------------------|:--------|:-----------------------|:---------------------|:-----------------|
+| PZCOREBUS_READ               | 0b01_00 | 0                      | 1                    | 0x0              |
+| PZCOREBUS_WRITE              | 0b10_00 | 1                      | 0                    | 0x0              |
+| PZCOREBUS_WRITE_NON_POSTED   | 0b11_00 | 1                      | 1                    | 0x0              |
+| PZCOREBUS_BROADCAST          | 0b10_01 | 1                      | 0                    | 0x1              |
+| PZCOREBUS_ATOMIC             | 0b10_10 | 1                      | 0                    | 0x2              |
+| PZCOREBUS_ATOMIC_NON_POSTED  | 0b11_10 | 1                      | 1                    | 0x2              |
+| PZCOREBUS_MESSAGE            | 0b00_11 | 0                      | 0                    | 0x3              |
+| PZCOREBUS_MESSAGE_NON_POSTED | 0b01_11 | 0                      | 1                    | 0x3              |
+
+##### **mid**
+
+Indicate the transaction id of the request.
+
+##### **maddr**
+
+Indicates the target byte address of the request.
+
+##### **mlength**
+
+For PZCOREBUS_READ, PZCOREBUS_WRITE, PZCOREBUS_WRITE_NON_POSTED and PZCOREBUS_BROADCAST, indicates how many data bytes need to be transferred. Number of transferred bytes is calculated as follows.
+
+* For PZCOREBUS_MEMORY_H profile:
+    * when mlength is not 0
+        * data bytes = (unit_data_width / 8) * mlength
+    * when mlength is 0
+        * data bytes = (unit_data_width / 8) * max_length
+* For PZCOREBUS_MEMORY_L profile:
+    * when mlength is not 0
+        * data bytes = (data_width / 8) * mlength
+    * when mlength is 0
+        * data bytes = (data_width / 8) * max_length
+    * mlength acts as burst length
+* For PZCOREBUS_CSR profile:
+    * mlength is not valid for this profile
+    * data byte = data_width / 8
+
+For PZCOREBUS_ATOMIC and PZCOREBUS_ATOMIC_NON_POSTED, mlength is not valid for these commands.
+
+For PZCOREBUS_MESSAGE and PZCOREBUS_MESSAGE_NON_POSTED, mlength contains information sent from the master component to the target slave component. This specification does not specify its format.
+
+##### **mdata**
+
+##### **minfo**
 
 #### `mdata` channel
 
