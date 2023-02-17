@@ -66,4 +66,9 @@ This profile is for register access. Following limitations are introduced for si
 
 ### Handshake Process
 
-All three channels use the **valid**/**accept** handshake process to transfer information attached to each channels. The _source_ component drives the **valid** signal high to indicate when information being transfered is active. The _destination_ component the **accept** signal high to indicate that it can accept the information. Information transfer is completed only when **valid** and **accept** signals are high.
+All three channels use the **valid**/**accept** handshake process to transfer information attached to each channels. The _source_ component drives the **valid** signal high to indicate when information being transfered is active. The _destination_ component the **accept** signal high to indicate that it can accept the information. Information transfer is completed only when **valid** and **accept** signals are high. When the _source_ component asserts the **valid** high, it must keep the *valid* signal and the related information stable until a handshake process is completed.
+
+In addition, to prevent a deadlock situation, there are dependencies between **valid** and **ready** signals:
+
+* the _source_ component must not wait for the **ready** signal to be asserted high before asserting the **valid** signal high
+* the _destination_ component can wait for the **valid** signal to be asserted high before asserting the **ready** signal high
