@@ -161,11 +161,11 @@ For PZCOREBUS_READ, PZCOREBUS_WRITE, PZCOREBUS_WRITE_NON_POSTED and PZCOREBUS_BR
     * when mlength is 0
         * data bytes = (unit_data_width / 8) * max_length
 * For PZCOREBUS_MEMORY_L profile:
+    * mlength acts as burst length
     * when mlength is not 0
         * data bytes = (data_width / 8) * mlength
     * when mlength is 0
         * data bytes = (data_width / 8) * max_length
-    * mlength acts as burst length
 * For PZCOREBUS_CSR profile:
     * mlength is not valid for this profile
     * data byte = data_width / 8
