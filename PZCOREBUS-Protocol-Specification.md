@@ -72,3 +72,35 @@ In addition, to prevent a deadlock situation, there are dependencies between **v
 
 * the _source_ component must not wait for the **ready** signal to be asserted high before asserting the **valid** signal high
 * the _destination_ component can wait for the **valid** signal to be asserted high before asserting the **ready** signal high
+
+### Signal Descriptions
+
+#### Prameters
+
+Some interface singals are parameterized by parameters described below.
+
+* id_width
+    * specifies width of transaction id
+* address_width
+    * specifies width of address
+* data_width
+    * specified width of write/data
+    * must be larger than or equal to 8 and be power of 2
+* max_length
+    * specified maximum length of a transaction
+    * is valid for PZCOREBUS_MEMORY_H/PZCOREBUS_MEMORY_L profile
+    * unit of length is specified by
+        * unit_data_width in case of PZCOREBUS_MEMORY_H profile
+        * data_width in case of PZCOREBUS_MEMORY_L profile
+* request_info_width
+    * specifies width of sideband information attached with `mcmd` channel
+    * width 0 is allowed when the sideband information is not required
+* response_info_width
+    * specifies width of sideband information attached with `sresp` channel
+    * width 0 is allowed when the sideband information is not required
+* unit_data_width
+    * specifies unit size of data transfer
+    * is valid for PZCOREBUS_MEMORY_H profile
+* max_data_width
+    * specifies the maximum data width across the bus interconnect
+    * is valid for PZCOREBUS_MEMORY_H profile
