@@ -73,9 +73,7 @@ In addition, to prevent a deadlock situation, there are dependencies between **v
 * the _source_ component must not wait for the **ready** signal to be asserted high before asserting the **valid** signal high
 * the _destination_ component can wait for the **valid** signal to be asserted high before asserting the **ready** signal high
 
-### Signal Descriptions
-
-#### Prameters
+### Prameters
 
 Some interface singals are parameterized by parameters described below.
 
@@ -104,3 +102,42 @@ Some interface singals are parameterized by parameters described below.
 * max_data_width
     * specifies the maximum data width across the bus interconnect
     * is valid for PZCOREBUS_MEMORY_H profile
+
+### Signal Descriptions
+
+#### `mcmd` channel
+
+| name        | width              | driver |
+|:------------|:-------------------|:-------|
+| scmd_accept | 1                  | slave  |
+| mcmd_valid  | 1                  | master |
+| mcmd        | 4                  | master |
+| mid         | id_width           | master |
+| maddr       | address_width      | master |
+| mlength     | clog2(max_length)  | master |
+| mdata       | data_width         | master |
+| minfo       | request_info_width | master |
+
+#### `mdata` channel
+
+| name         | width        | driver |
+|:-------------|:-------------|:-------|
+| sdata_accept | 1            | slave  |
+| mdata_valid  | 1            | master |
+| mdata        | data_width   | master |
+| mdata_byteen | data_width/8 | master |
+| mdata_last   | 1            | master |
+
+#### `sresp` channel
+
+| name         | width                          | driver |
+|:-------------|:-------------------------------|:-------|
+| mresp_accept | 1                              | master |
+| sresp_valid  | 1                              | slave  |
+| sresp        | 1                              | slave  |
+| sid          | id_width                       | slave  |
+| serror       | 1                              | slave  |
+| sdata        | data_width                     | slave  |
+| sinfo        | response_info_width            | slave  |
+| sresp_uniten | max_data_width/unit_data_width | slave  |
+| sresp_last   | 1 or 2                         | slave  |
