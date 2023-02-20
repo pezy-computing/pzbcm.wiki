@@ -130,7 +130,7 @@ Indicates that the master component is offering a valid request information
 
 ##### **mcmd**
 
-Indicate the command of the request which the mater component is offering. Commands are enconded as follows.
+Indicate the command of the request. Commands are enconded as follows.
 
 | command                      | mcmd    | with payload (mcmd[3]) | non-posted (mcmd[2]) | type (mcmd[1:0]) |
 |:-----------------------------|:--------|:-----------------------|:---------------------|:-----------------|
@@ -200,7 +200,7 @@ Indicates the slave component can accept the given write data.
 
 ##### **mdata_valid**
 
-Indicate the master component offers a valid write data.
+Indicate the master component is offering a valid write data.
 
 ##### **mdata**
 
@@ -232,9 +232,20 @@ The table below shows `sresp` channel signals.
 
 ##### **mresp_accept**
 
+Indicates the master component can accept the given response.
+
 ##### **sresp_valid**
 
+Indicates the slave component is offering a valid response.
+
 ##### **sresp**
+
+Indicates the type of the response. Response types are encoded as follows.
+
+| type                         | value | description                   |
+|:-----------------------------|:------|:------------------------------|
+| PZCOREBUS_RESPONSE           | 0b0   | Response without data payload |
+| PZCOREBUS_RESPONSE_WITH_DATA | 0b1   | Response with data payload    |
 
 ##### **sid**
 
