@@ -184,6 +184,8 @@ Sideband information for the request. This field is valid only when the request_
 
 #### `mdata` channel
 
+The table below shows `mcmd` channel signals. The `mdata` channels is valid for PZCOREBUS_MEMORY_H and PZCOREBUS_MEMORY_L profiles.
+
 | name         | width        | driver |
 |:-------------|:-------------|:-------|
 | sdata_accept | 1            | slave  |
@@ -191,6 +193,26 @@ Sideband information for the request. This field is valid only when the request_
 | mdata        | data_width   | master |
 | mdata_byteen | data_width/8 | master |
 | mdata_last   | 1            | master |
+
+##### **sdata_accept**
+
+Indicates the slave component can accept the given write data.
+
+##### **mdata_valid**
+
+Indicate the master component offers a valid write data.
+
+##### **mdata**
+
+Write data for the request.
+
+##### **mdata_byteen**
+
+Indicates the corresponding byte lane holds a valid write data.
+
+##### **mdata_last**
+
+Indicates the current write data transfer is end of a write burst.
 
 #### `sresp` channel
 
