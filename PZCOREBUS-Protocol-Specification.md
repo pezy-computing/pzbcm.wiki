@@ -216,6 +216,8 @@ Indicates the current write data transfer is end of a write burst.
 
 #### `sresp` channel
 
+The table below shows `sresp` channel signals.
+
 | name         | width                          | driver |
 |:-------------|:-------------------------------|:-------|
 | mresp_accept | 1                              | master |
@@ -227,3 +229,21 @@ Indicates the current write data transfer is end of a write burst.
 | sinfo        | response_info_width            | slave  |
 | sresp_uniten | max_data_width/unit_data_width | slave  |
 | sresp_last   | 1 or 2                         | slave  |
+
+##### **mresp_accept**
+
+##### **sresp_valid**
+
+##### **sresp**
+
+##### **sid**
+
+##### **serror**
+
+##### **sdata**
+
+##### **sinfo**
+
+##### **sresp_uniten**
+
+##### **sresp_last**
