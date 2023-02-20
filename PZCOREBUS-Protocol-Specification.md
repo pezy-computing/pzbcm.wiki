@@ -176,7 +176,11 @@ For PZCOREBUS_MESSAGE and PZCOREBUS_MESSAGE_NON_POSTED, mlength contains informa
 
 ##### **mdata**
 
+Write data for the request. This filed is valid only for PZCOREBUS_CSR profile.
+
 ##### **minfo**
+
+Sideband information for the request. This field is valid only when the request_info_width parameter is > 0.
 
 #### `mdata` channel
 
