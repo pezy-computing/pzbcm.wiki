@@ -212,7 +212,7 @@ Indicates the corresponding byte lane holds a valid write data.
 
 ##### **mdata_last**
 
-Indicates the current write data transfer is end of a write burst.
+Indicates the current write data is the last write data for the request. After that, no write data for the same request will be transferred.
 
 #### `sresp` channel
 
@@ -249,12 +249,27 @@ Indicates the type of the response. Response types are encoded as follows.
 
 ##### **sid**
 
+Indicate the transaction id of the response.
+
 ##### **serror**
+
+Indicates the corresponding request was not be served successfully.
 
 ##### **sdata**
 
+* When the corresponding request is PZCOREBUS_READ sdata contains read data.
+* When the corresponding request is PZCOREBUS_ATOMIC_NON_POSTED sdata contains the result of the ATOMIC operation.
+
 ##### **sinfo**
+
+Sideband information for the response. This field is valid only when the response_info_width parameter is > 0.
 
 ##### **sresp_uniten**
 
+Indicates the corresponding data unit lane contains a valid read data. This field is valid only for PZCOREBUS_MEMORY_H profile.
+
 ##### **sresp_last**
+
+sresp_last[0] indicates the current response is the last response of the corresponding request. After that, no response for the same request will be transfered. sresp_last[0] is valid for PZCOREBUS_MEMORY_H and PZCOREBUS_MEMORY_L profiles.
+
+sresp_last[1] indicates the current response is the tail of sequence of responses for the curresponding request. The slave component will re-start sending responses for the same request after an arbitrarily delay. sresp_last[1] is valid only for PZCOREBUS_MEMORY_H profile.
