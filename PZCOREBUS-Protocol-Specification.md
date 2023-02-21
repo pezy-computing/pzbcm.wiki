@@ -273,3 +273,20 @@ Indicates the corresponding data unit lane contains a valid read data. This fiel
 sresp_last[0] indicates the current response is the last response of the corresponding request. After that, no response for the same request will be transfered. sresp_last[0] is valid for PZCOREBUS_MEMORY_H and PZCOREBUS_MEMORY_L profiles.
 
 sresp_last[1] indicates the current response is the tail of sequence of responses for the curresponding request. The slave component will re-start sending responses for the same request after an arbitrarily delay. sresp_last[1] is valid only for PZCOREBUS_MEMORY_H profile.
+
+## Data Write/Read Structure
+
+### For PZCOREBUS_MEMORY_H Profile
+
+Range of valid data is represented by maddr and mlength fields:
+
+* start index on the data bus:
+    * start_index = maddr[clog2(data_width/8)-1:clog2(unit_data_width/8)]
+* transfer data size:
+    * mlength
+
+Therefore, number of data transfers (burst_length) is caluculated as follow.
+
+* burst_length = (start_index + mlength + (data_width / unit_data_width) - 1) / (data_width / unit_data_width)
+
+For ease of implementing data bus width conversion modules, sresp_uniten field is introduced to the `sresp` channel. This field indicates which unit data lanes are valid within `max_data_width`.
