@@ -132,16 +132,19 @@ Indicates that the master component is offering a valid request information
 
 Indicate the command of the request. Commands are enconded as follows.
 
-| command                      | mcmd    | with payload (mcmd[3]) | non-posted (mcmd[2]) | type (mcmd[1:0]) |
-|:-----------------------------|:--------|:-----------------------|:---------------------|:-----------------|
-| PZCOREBUS_READ               | 0b01_00 | 0                      | 1                    | 0x0              |
-| PZCOREBUS_WRITE              | 0b10_00 | 1                      | 0                    | 0x0              |
-| PZCOREBUS_WRITE_NON_POSTED   | 0b11_00 | 1                      | 1                    | 0x0              |
-| PZCOREBUS_BROADCAST          | 0b10_01 | 1                      | 0                    | 0x1              |
-| PZCOREBUS_ATOMIC             | 0b10_10 | 1                      | 0                    | 0x2              |
-| PZCOREBUS_ATOMIC_NON_POSTED  | 0b11_10 | 1                      | 1                    | 0x2              |
-| PZCOREBUS_MESSAGE            | 0b00_11 | 0                      | 0                    | 0x3              |
-| PZCOREBUS_MESSAGE_NON_POSTED | 0b01_11 | 0                      | 1                    | 0x3              |
+| command                         | mcmd     | with payload (mcmd[3]) | non-posted (mcmd[2]) | kind (mcmd[2:0]) |
+|:--------------------------------|:---------|:-----------------------|:---------------------|:-----------------|
+| PZCOREBUS_READ                  | 0b01_001 | 0                      | 1                    | 0x1              |
+| PZCOREBUS_WRITE                 | 0b10_010 | 1                      | 0                    | 0x2              |
+| PZCOREBUS_WRITE_NON_POSTED      | 0b11_010 | 1                      | 1                    | 0x2              |
+| PZCOREBUS_FULL_WRITE            | 0b10_011 | 1                      | 0                    | 0x3              |
+| PZCOREBUS_FULL_WRITE_NON_POSTED | 0b10_011 | 1                      | 0                    | 0x3              |
+| PZCOREBUS_BROADCAST             | 0b10_100 | 1                      | 0                    | 0x4              |
+| PZCOREBUS_BROADCAST_NON_POSTED  | 0b10_100 | 1                      | 1                    | 0x4              |
+| PZCOREBUS_ATOMIC                | 0b10_101 | 1                      | 0                    | 0x5              |
+| PZCOREBUS_ATOMIC_NON_POSTED     | 0b11_101 | 1                      | 1                    | 0x5              |
+| PZCOREBUS_MESSAGE               | 0b00_110 | 0                      | 0                    | 0x6              |
+| PZCOREBUS_MESSAGE_NON_POSTED    | 0b01_110 | 0                      | 1                    | 0x6              |
 
 ##### **mid**
 
